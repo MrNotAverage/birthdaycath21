@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pulang, Lagi · untuk Catherine Anastasia Dinata</title>
+  <meta name="description" content="Perjalanan dua orang yang belajar kembali. Untuk Catherine di usia 21.">
+  <meta name="theme-color" content="#0c141c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f3e8d5'/%3E%3Cpath d='M8 25c4-7 12-11 17-17' fill='none' stroke='%23b4533a' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='1 5'/%3E%3Ccircle cx='9' cy='24' r='2.6' fill='%23b4533a'/%3E%3Ccircle cx='24' cy='8' r='2.6' fill='%232f534f'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/fraunces-normal-300_700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-normal-300_600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-italic-300_700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="before-start" data-chapter="door">
+
+<a class="skip-link" href="#surat">Langsung ke surat untuk Catherine</a>
+
+<!-- ============ THE WORLD: one road from blue hour, through the storm, to golden hour ============ -->
+<div class="world" aria-hidden="true">
+  <div class="sky" id="sky"></div>
+  <div class="stars" id="stars"></div>
+  <div class="sun" id="sun"><i class="sun-rays"></i><i class="sun-haze"></i><i class="sun-disc"></i></div>
+  <div class="clouds cloud-storm" id="cloudsStorm"><span></span><span></span><span></span><span></span><span></span></div>
+  <canvas class="land" id="land"></canvas>
+  <div class="sun-veil" id="sunVeil"></div>
+  <div class="mist" id="mist"></div>
+  <div class="wash" id="wash"></div>
+  <div class="lightning" id="lightning"></div>
+  <canvas class="rain" id="rain"></canvas>
+  <canvas class="rain-front" id="rainFront"></canvas>
+  <div class="bokeh" id="bokeh"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="letter-shade" id="letterShade"></div>
+</div>
+
+<!-- the two of them, walking the road: together, apart in the storm, back together -->
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="walkers" id="walkers">
+    <svg viewBox="0 0 360 300" role="presentation" focusable="false">
+      <defs>
+        <filter id="soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="umbrella-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f2c063"/><stop offset="1" stop-color="#d98f3a"/>
+        </linearGradient>
+      </defs>
+      <g class="shadow" transform="translate(0 2)">
+        <ellipse cx="150" cy="252" rx="42" ry="5" fill="#000" opacity=".22"/>
+        <ellipse cx="204" cy="252" rx="42" ry="5" fill="#000" opacity=".22"/>
+      </g>
+      <g class="figure nick" id="nick">
+        <g class="mass">
+          <path class="leg leg-b" d="M146 196 L143 249 L156 249 L158 196 Z" fill="#141f2c"/>
+          <path class="leg leg-f" d="M157 196 L159 249 L172 249 L170 196 Z" fill="#1c2c3d"/>
+          <path d="M142 248 h13 q2 0 2 3 h-16 q-1 -3 1 -3 z" fill="#0a1118"/>
+          <path d="M159 248 h13 q2 0 2 3 h-16 q-1 -3 1 -3 z" fill="#0a1118"/>
+          <path d="M143 138 Q150 128 166 131 Q179 138 180 165 L174 203 Q160 208 144 200 L141 168 Z" fill="#263c4b"/>
+          <path d="M143 138 Q150 128 166 131 L163 150 L148 152 Z" fill="#31505f"/>
+          <g class="arm arm-outer">
+            <path d="M145 141 Q138 160 136 184 Q137 190 142 188 Q150 168 151 148 Z" fill="#31505f"/>
+            <circle cx="138.5" cy="188" r="4.6" fill="#e3b38f"/>
+          </g>
+          <g class="arm arm-inner reach-arm" id="nickReach">
+            <path d="M170 142 Q182 158 190 179 Q190 186 185 185 Q176 170 167 153 Z" fill="#31505f"/>
+            <circle cx="188" cy="181" r="4.8" fill="#e3b38f" id="nickHand"/>
+          </g>
+          <path d="M156 130 h10 v-10 h-10 z" fill="#d39f7d"/>
+          <circle cx="161" cy="104" r="17" fill="#e3b38f"/>
+          <path d="M143 102 Q141 84 159 82 Q178 82 179 100 Q173 92 162 91 Q151 91 146 105 Z" fill="#17191f"/>
+          <path d="M179 102 Q180 104 178 106" stroke="#c99474" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M168 107 q4 1 5 3" stroke="#3b3b3b" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <path d="M158 97 q4 2 8 0" stroke="#2a2a30" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g class="figure cath" id="cath">
+        <g class="mass">
+          <path d="M186 168 L179 248 L195 248 L201 190 L207 248 L224 248 L218 168 Z" fill="#6e3527"/>
+          <path d="M187 139 Q194 129 208 131 Q223 134 224 163 L219 176 Q204 183 186 175 Z" fill="#ecdfc8"/>
+          <path d="M190 175 q15 6 28 0 l2 3 q-16 7 -32 0 z" fill="#c9b593"/>
+          <g class="arm arm-inner" id="cathReach">
+            <path d="M191 142 Q183 155 176 176 Q175 182 180 182 Q189 166 197 149 Z" fill="#d6c3a1"/>
+            <circle cx="178" cy="178" r="4.6" fill="#e3b38f" id="cathHand"/>
+          </g>
+          <g class="arm arm-outer">
+            <path d="M219 143 Q225 160 224 183 Q221 187 217 182 Q216 165 212 150 Z" fill="#d6c3a1"/>
+            <circle cx="221" cy="184" r="4.4" fill="#e3b38f"/>
+          </g>
+          <path d="M193 105 Q188 132 186 158 Q191 164 198 156 Q200 135 203 117 Z" fill="#1a1416"/>
+          <path d="M215 118 Q223 134 225 152 Q219 158 214 148 Z" fill="#1a1416"/>
+          <path d="M201 128 h9 v-9 h-9 z" fill="#d39f7d"/>
+          <circle cx="206" cy="108" r="15.5" fill="#eac09f"/>
+          <path d="M190 108 Q187 90 205 88 Q222 89 223 105 Q219 98 209 96 Q199 97 193 111 Z" fill="#1a1416"/>
+          <path d="M199 110 q3 2 6 1" stroke="#4b3a34" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+      <!-- the umbrella only appears when it rains -->
+      <g class="umbrella" id="umbrella" opacity="0">
+        <path d="M236 196 Q238 160 242 128" fill="none" stroke="#3a2a1c" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M196 150 Q202 100 250 88 Q296 96 304 150 Q290 140 274 150 Q258 134 240 150 Q224 136 212 150 Q204 144 196 150 Z" fill="url(#umbrella-fill)"/>
+        <path d="M240 92 Q232 118 236 148" fill="none" stroke="rgba(120,70,20,.35)" stroke-width="1.4"/>
+        <path d="M270 96 Q282 118 286 146" fill="none" stroke="rgba(120,70,20,.3)" stroke-width="1.4"/>
+        <path d="M250 88 q0 -6 5 -5" fill="none" stroke="#3a2a1c" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- light that carries you from the door into the road -->
+<div class="curtain" id="curtain" aria-hidden="true"></div>
+
+<!-- ============ READING RAIL ============ -->
+<nav class="rail" id="rail" aria-label="Bab perjalanan">
+  <div class="rail-inner">
+    <a class="rail-brand" href="#depan" aria-label="Pulang, lagi. Kembali ke halaman depan">
+      <svg class="rail-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M5 22c4-7 11-10 18-16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="5.5" cy="22" r="2.8" fill="currentColor"/><circle cx="23" cy="6" r="2.8" fill="currentColor"/></svg>
+      <span class="rail-title">Pulang, <em>lagi.</em></span>
+    </a>
+    <ol class="rail-list">
+      <li><a data-rail="ringan" data-short="Ringan" href="#ringan"><i>01</i><span>Ringan</span></a></li>
+      <li><a data-rail="kecil" data-short="Kecil" href="#kecil"><i>02</i><span>Kecil</span></a></li>
+      <li><a data-rail="badai" data-short="Badai" href="#badai"><i>03</i><span>Badai</span></a></li>
+      <li><a data-rail="kembali" data-short="Kembali" href="#kembali"><i>04</i><span>Kembali</span></a></li>
+      <li><a data-rail="lampu" data-short="Lampu" href="#lampu"><i>05</i><span>Lampu</span></a></li>
+      <li><a data-rail="surat" data-short="Surat" href="#surat"><i>06</i><span>Surat</span></a></li>
+    </ol>
+    <span class="rail-now" id="railNow" aria-hidden="true"></span>
+  </div>
+  <div class="rail-progress" aria-hidden="true"><i id="railFill"></i></div>
+</nav>
+
+<!-- ============ MUSIC ============ -->
+<aside class="music" id="music" aria-label="Musik pengiring">
+  <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Jeda musik">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="music-text">
+      <span class="music-label">I Wanna Grow Old with You</span>
+      <span class="music-artist">Westlife</span>
+    </span>
+    <span class="music-short">Musik</span>
+  </button>
+  <button class="music-settings" id="musicSettings" type="button" aria-expanded="false" aria-controls="musicPanel" aria-label="Buka pengaturan volume">
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false">
+      <path d="M3 5.5h6.2M12.5 5.5H13M3 10.5h.5M6.8 10.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <circle cx="10.6" cy="5.5" r="1.9" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      <circle cx="4.9" cy="10.5" r="1.9" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    </svg>
+    <span class="sr-only">Volume</span>
+  </button>
+  <div class="music-panel" id="musicPanel" hidden>
+    <p class="music-title">I Wanna Grow Old with You</p>
+    <p class="music-artist-panel">Westlife</p>
+    <label class="volume-label" for="volume">Volume</label>
+    <input class="volume" id="volume" type="range" min="0" max="1" step="0.02" value="0.78">
+    <p class="music-note" id="musicNote">Mengiringi, tidak terburu-buru.</p>
+  </div>
+</aside>
+<audio id="song" preload="auto"></audio>
+
+<!-- ============ DOOR ============ -->
+<section class="door" id="depan" aria-labelledby="doorTitle">
+  <div class="door-light" aria-hidden="true"></div>
+  <div class="door-paper">
+    <p class="door-kicker">Untuk rumah yang selalu kutunggu</p>
+    <h1 class="door-title" id="doorTitle"><span>Pulang,</span><em>lagi.</em></h1>
+    <p class="door-names">Nicholas <span aria-hidden="true">·</span> Catherine Anastasia Dinata</p>
+    <p class="door-date"><time datetime="2026-12-31">31 Desember 2026</time></p>
+    <button class="enter" id="enter" type="button">
+      <span class="enter-word">Mulai jalan</span>
+      <span class="enter-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><path d="M12 4v15m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </button>
+    <p class="door-hint">Ada musiknya nanti. Pakai earphone biar malamnya lebih terasa.</p>
+  </div>
+  <div class="door-foot">
+    <span>Dua tahun, banyak langkah</span>
+    <span class="door-scrolltip">Cath, ini buat kamu</span>
+  </div>
+</section>
+
+<main id="jalan">
+
+  <!-- ============ BAB 1: HARI YANG MASIH RINGAN ============ -->
+  <section class="chapter chapter-light tone-ink" id="ringan" aria-labelledby="h-ringan" data-bab="ringan">
+    <header class="chap-head">
+      <p class="chap-eyebrow"><span class="chap-no">Bab satu</span><span class="chap-dash" aria-hidden="true"></span>hari yang masih ringan</p>
+      <h2 class="chap-title" id="h-ringan">Awalnya sederhana:<br><em>kamu ada, aku ada.</em></h2>
+      <p class="chap-lede">Dua orang yang belum tahu akan melewati apa. Yang mereka tahu cuma satu: mau jalan bareng dulu.</p>
+    </header>
+
+    <div class="memory memory-hero" data-memory="1">
+      <figure class="photo photo--arch reveal">
+        <span class="photo-window">
+          <img src="assets/photos/01_pertama.webp" width="1080" height="1920" alt="Swafoto Nicholas dan Catherine di acara formal: Nicholas memakai kemeja abu-abu muda, Catherine tersenyum mengenakan busana bernuansa emas berdetail renda, dengan latar ruangan bernuansa cokelat keemasan." loading="lazy" decoding="async">
+        </span>
+        <figcaption><span class="cap-year">Tempat pertama</span> Berdiri agak canggung, tapi sama-sama senang.</figcaption>
+      </figure>
+      <div class="memory-note reveal">
+        <p>Kita nggak mulai dari sesuatu yang megah. Cuma dua manusia yang memilih satu arah yang sama, lalu menebak-nebak langkah masing-masing.</p>
+        <p>Lucu juga, ternyata langkah yang awalnya nggak kompak itu bisa jadi kebiasaan yang paling nyaman.</p>
+      </div>
+    </div>
+
+    <div class="memory memory-flip" data-memory="2">
+      <figure class="photo photo--arch reveal">
+        <span class="photo-window">
+          <img src="assets/photos/02_bersandar.webp" width="1080" height="1920" alt="Swafoto dari sudut rendah Nicholas dan Catherine di luar ruangan; keduanya memakai kacamata dan baju hitam, Catherine tersenyum di sisi kanan dengan rambut panjang tertiup angin, langit biru terlihat di antara bangunan." loading="lazy" decoding="async">
+        </span>
+        <figcaption><span class="cap-year">Paling nyaman</span> Selalu ada sisi yang paling enak buat disandari.</figcaption>
+      </figure>
+      <div class="memory-note reveal">
+        <p>Kalau ditanya apa yang paling kuingat, jawabannya bukan hal besar. Tapi wajahmu waktu ceritamu panjang, dan caramu menoleh buat memastikan aku masih dengerin.</p>
+      </div>
+    </div>
+
+    <div class="memory memory-wide" data-memory="3">
+      <figure class="photo photo--wide reveal">
+        <span class="photo-window">
+          <img src="assets/photos/03_damping.webp" width="1152" height="648" alt="Swafoto malam Nicholas dan Catherine di depan menara beratap bertingkat yang bersinar oranye; Catherine memakai atasan magenta di kiri, Nicholas berkacamata dan berbaju hitam di kanan, dengan langit malam gelap di belakang mereka." loading="lazy" decoding="async">
+        </span>
+        <figcaption><span class="cap-year">Dua tahun</span> Dua tahun bukan waktu yang sebentar buat saling mengenal.</figcaption>
+      </figure>
+      <p class="pull-line reveal">Ada hari yang cuma berisi obrolan receh dan tawa karena hal sepele. Itu juga berarti, kok.</p>
+    </div>
+
+    <a class="next reveal" href="#kecil">
+      <span class="next-label">Bab dua</span>
+      <span class="next-title">Hal-hal kecil yang ternyata tinggal</span>
+      <span class="next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 4v15m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </section>
+
+  <!-- ============ BAB 2: HAL-HAL KECIL ============ -->
+  <section class="chapter chapter-small tone-ink" id="kecil" aria-labelledby="h-kecil" data-bab="kecil">
+    <header class="chap-head">
+      <p class="chap-eyebrow"><span class="chap-no">Bab dua</span><span class="chap-dash" aria-hidden="true"></span>hal-hal kecil yang ternyata tinggal</p>
+      <h2 class="chap-title" id="h-kecil">Yang paling kuingat biasanya <em>bukan yang besar.</em></h2>
+    </header>
+
+    <div class="memory memory-small" data-memory="4">
+      <figure class="photo photo--arch reveal">
+        <span class="photo-window">
+          <img src="assets/photos/05_senyum.jpg" width="846" height="1500" alt="Swafoto Catherine berambut hitam panjang dengan atasan abu-abu muda, tersenyum sambil menunduk sedikit ke arah kamera." loading="lazy" decoding="async">
+        </span>
+        <figcaption><span class="cap-year">Kebiasaan kecil</span> Kamu nanya kabar bukan karena wajib, tapi karena memang pengin tahu.</figcaption>
+      </figure>
+      <div class="memory-note reveal">
+        <p>Ngingetin makan. Nyuruh istirahat. Marah dikit kalau aku nggak jaga diri. Hal-hal yang dulu kupikir biasa aja, sekarang jadi bagian paling hangat dari hari-hariku.</p>
+        <p>Dan aku baru sadar, dicintai katanya sering kali rasanya seperti ini: ada yang menunggu pulang, lalu bertanya, “kamu capek nggak?”</p>
+      </div>
+    </div>
+
+    <div class="memory memory-keepsake" data-memory="5">
+      <figure class="photo photo--arch reveal">
+        <span class="photo-window">
+          <img src="assets/photos/06_bunga.jpg" width="1209" height="1500" alt="Catherine memejamkan mata sambil memeluk buket bunga merah muda dan putih di depan dinding merah muda berhias kupu-kupu dan stiker Hello Kitty." loading="lazy" decoding="async">
+        </span>
+        <figcaption><span class="cap-year">Masih hangat</span> Bunga memang cepat layu. Tapi perasaan yang bikin kamu tersenyum waktu menerimanya, nggak.</figcaption>
+      </figure>
+      <div class="memory-quote-card reveal">
+        <p class="tiny-label">Tentang kita</p>
+        <p class="quote-body">Kita belajar mencintai lewat hal-hal yang kecil: nunggu, ngertiin, minta maaf lebih dulu, atau diam sebentar biar sama-sama tenang.</p>
+        <p class="quote-sign">pelan-pelan, terus.</p>
+      </div>
+    </div>
+
+    <div class="memory memory-wide memory-receh" data-memory="6">
+      <figure class="photo photo--arch reveal">
+        <span class="photo-window">
+          <img src="assets/photos/08_receh2.jpg" width="1125" height="1500" alt="Catherine dan Nicholas berpose dengan headphone di photobooth berlatar ubin hijau, rak kaset, dan lampu bulat." loading="lazy" decoding="async">
+        </span>
+        <figcaption><span class="cap-year">Tertawa-tawa</span> Gaya kita kalau udah mulai nggak jelas. Dan itu menyenangkan.</figcaption>
+      </figure>
+      <p class="pull-line reveal">Bersama kamu, hal paling biasa pun bisa jadi cerita yang lucu kalau dikenang nanti.</p>
+    </div>
+
+    <a class="next reveal" href="#badai">
+      <span class="next-label">Bab tiga</span>
+      <span class="next-title">Langit berubah</span>
+      <span class="next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 4v15m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </section>
+
+  <!-- ============ BAB 3: LANGIT BERUBAH ============ -->
+  <section class="chapter chapter-storm tone-paper" id="badai" aria-labelledby="h-badai" data-bab="badai">
+    <header class="chap-head">
+      <p class="chap-eyebrow"><span class="chap-no">Bab tiga</span><span class="chap-dash" aria-hidden="true"></span>langit berubah</p>
+      <h2 class="chap-title" id="h-badai">Nggak semua hari <em>terang.</em></h2>
+    </header>
+
+    <div class="storm-body">
+      <div class="storm-text">
+        <p class="reveal">Ada kalanya semuanya terasa penuh. Dua orang bisa sama-sama capek, sama-sama salah paham, dan sama-sama diam di tempat yang berjauhan padahal cuma bersebelahan.</p>
+        <p class="reveal">Aku juga nggak selalu jadi versi diriku yang paling gampang dimengerti. Kadang aku kurang peka, kadang aku betah di diamku sendiri. Dan kamu, kamu nggak harus selalu kuat buat aku. Kamu juga boleh capek.</p>
+        <p class="reveal">Yang kutahu sekarang: badainya nggak membuat semua yang pernah ada jadi hilang. Hal-hal baiknya masih ada di situ. Kita cuma sempat nggak bisa melihatnya.</p>
+        <p class="reveal">Di bagian tersulit, aku belajar bahwa diam bukan jawaban. Dan bahwa sisi lain juga mungkin sedang berjuang dengan cara yang belum aku pahami.</p>
+        <p class="reveal">Bukan berarti semuanya langsung selesai dengan sekali ngobrol. Tapi setidaknya kita mulai ngomong. Mulai dengerin. Mulai nerima kalau kita beda.</p>
+      </div>
+    </div>
+
+    <p class="storm-line reveal">Lalu salah satu dari kita memberanikan diri buat balik. Bukan karena sudah nggak sakit, tapi karena kita sama-sama masih mau.</p>
+
+    <a class="next reveal" href="#kembali">
+      <span class="next-label">Bab empat</span>
+      <span class="next-title">Kembali</span>
+      <span class="next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 4v15m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </section>
+
+  <!-- ============ BAB 4: KEMBALI ============ -->
+  <section class="chapter chapter-return tone-paper" id="kembali" aria-labelledby="h-kembali" data-bab="kembali">
+    <header class="chap-head">
+      <p class="chap-eyebrow"><span class="chap-no">Bab empat</span><span class="chap-dash" aria-hidden="true"></span>kembali</p>
+      <h2 class="chap-title" id="h-kembali">Bukan yang nggak pernah ribut.<br><em>Tapi yang selalu pulih.</em></h2>
+    </header>
+
+    <div class="memory memory-return" data-memory="7">
+      <div class="memory-note reveal">
+        <p>Kita nggak langsung jadi sempurna setelah badai. Masih ada sisa-sisa yang perlu dirapikan. Tapi hujan mulai berhenti, dan langkah kita pelan-pelan kembali ke arah yang sama.</p>
+        <p>Kita belajar minta maaf tanpa harus nunggu satu sama lain sempurna. Belajar ngasih waktu, tanpa berhenti saling nunggu.</p>
+      </div>
+      <figure class="photo photo--wide reveal">
+        <span class="photo-window">
+          <img src="assets/photos/10_dekat.webp" width="1728" height="1152" alt="Nicholas dan Catherine berpose di photobooth retro sambil memegang kamera kecil di depan wajah mereka; Catherine di depan dan Nicholas tepat di belakangnya, dikelilingi ubin hijau, radio, piringan hitam, dan lampu bulat." loading="lazy" decoding="async">
+        </span>
+        <figcaption><span class="cap-year">Kembali</span> Kita masih di sini. Masih mau coba lagi.</figcaption>
+      </figure>
+    </div>
+
+    <p class="return-line reveal">Makanya aku percaya, kita bukan sedang sekadar bertahan. Kita sedang belajar satu sama lain, terus-menerus, dengan sabar.</p>
+
+    <a class="next reveal" href="#lampu">
+      <span class="next-label">Bab lima</span>
+      <span class="next-title">Lampu-lampu pulang</span>
+      <span class="next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 4v15m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </section>
+
+  <!-- ============ BAB 5: LAMPU-LAMPU PULANG ============ -->
+  <section class="chapter chapter-lamps tone-paper" id="lampu" aria-labelledby="h-lampu" data-bab="lampu">
+    <header class="chap-head">
+      <p class="chap-eyebrow"><span class="chap-no">Bab lima</span><span class="chap-dash" aria-hidden="true"></span>lampu-lampu pulang</p>
+      <h2 class="chap-title" id="h-lampu">Dan pelan-pelan, <em>hari-hari cerah lagi.</em></h2>
+      <p class="chap-lede">Bukan karena kita lupa pernah melewati badai. Justru karena pernah, kita jadi lebih menghargai hari yang tenang.</p>
+    </header>
+
+    <div class="memory memory-warm" data-memory="8">
+      <figure class="photo photo--wide reveal">
+        <span class="photo-window">
+          <img src="assets/photos/04_peluk.webp" width="1728" height="1152" alt="Catherine memeluk Nicholas dari belakang dan menyandarkan dagu di bahunya, keduanya tersenyum ke kamera di photobooth berlatar ubin hijau dengan radio, piringan hitam, dan lampu bulat." loading="lazy" decoding="async">
+        </span>
+        <figcaption><span class="cap-year">Saling menggenggam</span> Hal kecil yang ternyata cukup buat bikin dunia terasa lebih aman.</figcaption>
+      </figure>
+      <div class="memory-note reveal">
+        <p>Kita tetap punya beda. Tetap bisa kesel, tetap bisa bosan, tetap bisa salah ngomong. Bedanya, sekarang kita tahu: cukup satu yang berani mulai, yang lain pelan-pelan ikut buka.</p>
+      </div>
+    </div>
+
+    <div class="memory memory-warm memory-warm-2" data-memory="9">
+      <div class="memory-note reveal">
+        <p>Dan aku bahagia, liat kamu tumbuh. Kamu makin tahu apa yang kamu mau, makin berani, makin jadi dirimu sendiri. Aku cuma pengin ada di situ, nemenin, bukan ngganggu kamu terbang.</p>
+      </div>
+      <figure class="photo photo--arch reveal">
+        <span class="photo-window">
+          <img src="assets/photos/07_receh1.jpg" width="1125" height="1500" alt="Catherine di depan mengedipkan satu mata sambil memegang gagang telepon di dekat telinga; Nicholas di belakang memakai kacamata hitam dan memegang headphone besar, di photobooth berlatar ubin hijau dan lampu bulat." loading="lazy" decoding="async">
+        </span>
+        <figcaption><span class="cap-year">Tertawa lagi</span> Cara paling jujur buat bilang, “kita baik-baik aja.”</figcaption>
+      </figure>
+    </div>
+
+    <a class="next next-letter reveal" href="#surat">
+      <span class="next-label">Bab terakhir</span>
+      <span class="next-title">Ada surat buat kamu</span>
+      <span class="next-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 4v15m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </section>
+
+  <!-- ============ BAB 6: SURAT ============ -->
+  <section class="chapter chapter-letter tone-paper" id="surat" aria-labelledby="h-surat" data-bab="surat">
+    <header class="letter-head reveal">
+      <p class="chap-eyebrow"><span class="chap-no">Bab terakhir</span><span class="chap-dash" aria-hidden="true"></span>buat kamu</p>
+      <h2 class="letter-title" id="h-surat">Happy 21st birthday, Cath
+        <svg class="heart" viewBox="0 0 32 30" aria-hidden="true" focusable="false"><path d="M16 27C6 19 2.5 14.5 2.5 9.5 2.5 5.6 5.5 3 9.2 3c2.9 0 5.2 1.6 6.8 4.1C17.6 4.6 19.9 3 22.8 3 26.5 3 29.5 5.6 29.5 9.5c0 5-3.5 9.5-13.5 17.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </h2>
+    </header>
+
+    <article class="letter" aria-label="Surat dari Nicholas untuk Catherine">
+      <div class="letter-paper reveal">
+        <p class="letter-greet">haii sayangg, happy 21st birthday, cath 🤍</p>
+
+        <p>hari ini umur kamu nambah satu, dan aku cuma pengen bilang kalau aku bersyukur bangettt ada kamu di duniaku.</p>
+
+        <p>makasih yaa bby, udah nunjukin ke aku gimana rasanya disayang. makasih udah sabar, udah mau ngingetin aku, udah mau jujur walaupun kadang itu ga gampang. aku tau aku belum sempurna, ada kalanya aku bikin kamu capek atau sedih. tapi kamu tetep ngajarin aku banyak hal, dan i'm still learning, pelan-pelan, buat jadi orang yang lebih baik buat kamu.</p>
+
+        <p>di umur 21 ini dan di tahun 2027 nanti, aku berharap kamu selalu sehat, kuliahmu dilancarin, rezeki selalu lancarr dan mengalir derass ehe, dan semua yang diam-diam kamu doain satu per satu jadi nyata. lalu senyummu punya lebih banyak alasan buat muncul. kalau dunia lagi berisik, semoga kamu selalu inget ada aku yang bangga sama kamu.</p>
+
+        <p>dan buat kita, semoga kita terus jalan bareng. bukan yang ga pernah berantem, tapi yang selalu milih buat balik, ngobrol, dan saling ngerti. semoga aku bisa jagain kamu, nemenin kamu tanpa ngalangin kamu buat terbang. kita tumbuh bareng yaa, kamu jadi versi terbaikmu, aku jadi versi terbaikku.</p>
+
+        <p>you are perfect to me, and i'm so proud of uuu. happy birthday, sayangku. luv uuu muchh, today, in 2027, and all the years after 🤍</p>
+
+        <p class="letter-sign" aria-label="Dari Nicholas">nicholas</p>
+      </div>
+    </article>
+
+    <footer class="letter-foot reveal">
+      <p class="letter-from">Dari Nic, untuk Cath <span aria-hidden="true">·</span> 31 Desember 2026</p>
+      <p class="letter-music">Sambil lagu ini pelan-pelan selesai.</p>
+      <p class="letter-song">Westlife <span aria-hidden="true">·</span> I Wanna Grow Old with You</p>
+      <a class="back-top" href="#depan">
+        <span class="back-to-door">Kembali ke awal</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M12 20V5m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </footer>
+  </section>
+</main>
+
+<script src="assets/js/scene.js"></script>
+<script src="assets/js/music.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

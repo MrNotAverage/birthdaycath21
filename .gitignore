@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+*.log
+.vercel/
+assets/photos/01_pertama.jpg
+assets/photos/02_bersandar.jpg
+assets/photos/03_damping.jpg
+assets/photos/10_dekat.jpg
+assets/photos/04_peluk.jpg
+assets/photos/09_receh3.jpg
+assets/photos/11_hati.jpg
